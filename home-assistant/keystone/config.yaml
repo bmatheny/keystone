@@ -17,6 +17,13 @@ panel_title: Keystone
 init: false
 timeout: 60
 backup: cold
+# Models and OpenVINO's compiled model cache are downloaded or rebuilt on start, and are
+# most of /data (about 13 GB with qwen3-vl-8b). Leave them out of Home Assistant backups so
+# a backup holds the database, faces, device identity and config. Supervisor matches these
+# against the full path of each item in /data, so they need the leading */.
+backup_exclude:
+  - "*/state/models"
+  - "*/state/ov_cache"
 options:
   memory_profile: balanced
   embeddings_model: openai-vit-l-14
